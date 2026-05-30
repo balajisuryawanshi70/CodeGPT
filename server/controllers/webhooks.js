@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import Transaction from "../models/Transaction.js";
+import User from "../models/User.js";
 
 export const stripewebhooks = async(request, response)=>{
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
@@ -8,7 +9,7 @@ export const stripewebhooks = async(request, response)=>{
   let event;
 
   try {
-    event = stripe.webhookEndpoints.constructEvent(request.body, sig, process.env.STRIPE_WEBHOOK_SECRET)
+    event = stripe.webhooks.constructEvent(request.body, sig, process.env.STRIPE_WEBHOOK_SECRET)
   } catch (error) {
     return response.status(400).send(`webhook Error: ${error.message}`)
   }
