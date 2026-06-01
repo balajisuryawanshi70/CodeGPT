@@ -1,5 +1,6 @@
 import logo from "./logo.svg";
 import Logo_01 from "./Logo_01.svg"
+import Logo_02 from "./Logo_02.svg"
 import logo_full from "./logo_full.svg";
 import logo_full_dark from "./logo_full_dark.svg";
 import search_icon from "./search_icon.svg";
@@ -32,6 +33,7 @@ import ai_image12 from "./ai_image12.jpg";
 export const assets = {
     logo,
     Logo_01,
+    Logo_02,
     logo_full,
     search_icon,
     user_icon,
@@ -267,7 +269,7 @@ export const dummyChats = [
                 "content": ai_image7,
                 "timestamp": 1755164001928,
             }
-            
+
         ],
         "createdAt": "2025-08-13T17:29:52.421Z",
         "updatedAt": "2025-08-14T09:39:19.046Z",

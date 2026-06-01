@@ -18,31 +18,31 @@ const ChatBox = () => {
 
   const onSubmit = async (e) => {
     try {
-       e.preventDefault()
-       if(!user) return toast('Login to send message')
-        setLoading(true)
+      e.preventDefault()
+      if (!user) return toast('Login to send message')
+      setLoading(true)
       const promptCopy = prompt
       setPrompt('')
-      setMessages(prev => [...prev, {role: 'user', content:prompt, timestamp: Date.now(), isImage:false}])
+      setMessages(prev => [...prev, { role: 'user', content: prompt, timestamp: Date.now(), isImage: false }])
 
-      const {data} = await axios.post(`/api/message/${mode}`, {chatId: selectedChat._id, prompt, isPublished}, {headers:{Authorization:token}})
+      const { data } = await axios.post(`/api/message/${mode}`, { chatId: selectedChat._id, prompt, isPublished }, { headers: { Authorization: token } })
 
-      if(data.success){
+      if (data.success) {
         setMessages(prev => [...prev, data.reply])
         //decrease credits
 
-        if(mode === 'image'){
-          setUser(prev => ({...prev, credits: prev.credits - 2}))
-        }else{
-          setUser(prev => ({...prev, credits: prev.credits - 1}))
+        if (mode === 'image') {
+          setUser(prev => ({ ...prev, credits: prev.credits - 2 }))
+        } else {
+          setUser(prev => ({ ...prev, credits: prev.credits - 1 }))
         }
-      }else{
+      } else {
         toast.error(data.message)
         setPrompt(promptCopy)
       }
     } catch (error) {
       toast.error(error.message)
-    }finally{
+    } finally {
       setPrompt('')
       setLoading(false)
     }
@@ -70,7 +70,7 @@ const ChatBox = () => {
       <div ref={conatainerRef} className='flex-1 mb-5 overflow-y-scroll'>
         {messages.length === 0 && (
           <div className='h-full flex flex-col items-center justify-center gap-2 text-primary'>
-            <img src={theme === 'dark' ? assets.logo_full : assets.logo_full_dark} alt="" className='w-full max-w-56 sm:max-w-68' />
+            <img src={theme === 'dark' ? assets.Logo_02 : assets.Logo_02} alt="" className='w-full max-w-56 sm:max-w-68' />
             <p className='mt-5 text-4xl sm:text-6xl text-center text-gray-400 dark:text-white'>Ask me anything</p>
           </div>
         )}
